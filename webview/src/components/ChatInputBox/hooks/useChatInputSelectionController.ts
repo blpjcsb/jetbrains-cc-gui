@@ -78,8 +78,7 @@ export function useChatInputSelectionController({
 
   const handleClearFileContext = useCallback(() => {
     onClearContext?.();
-    onAutoOpenFileEnabledChange?.(false);
-  }, [onClearContext, onAutoOpenFileEnabledChange]);
+  }, [onClearContext]);
 
   const handleRequestEnableFileContext = useCallback(() => {
     onAutoOpenFileEnabledChange?.(true);

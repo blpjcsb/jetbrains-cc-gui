@@ -129,6 +129,12 @@ public class ClaudeSession {
 
         default void onUserMessageUuidPatched(String content, String uuid) {
         }
+
+        /**
+         * agent 模式变更时调用（如进入/退出计划模式）。
+         */
+        default void onModeChanged(String mode) {
+        }
     }
 
     public ClaudeSession(Project project, ClaudeSDKBridge claudeSDKBridge, CodexSDKBridge codexSDKBridge) {

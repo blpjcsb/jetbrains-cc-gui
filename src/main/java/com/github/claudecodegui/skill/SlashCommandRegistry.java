@@ -51,10 +51,14 @@ public final class SlashCommandRegistry {
     public static final List<SlashCommand> CLAUDE_BUILTIN = List.of(
             new SlashCommand("/compact", "Summarize conversation to free context", "builtin"),
             new SlashCommand("/context", "Visualize current context usage as a colored grid", "builtin"),
+            new SlashCommand("/goal", "Set or update a goal for the current session", "builtin"),
+            new SlashCommand("/help", "Show help information about available commands", "builtin"),
             new SlashCommand("/init", "Initialize a new CLAUDE.md file with codebase documentation", "builtin"),
+            new SlashCommand("/permissions", "View and manage tool permissions", "builtin"),
             new SlashCommand("/plan", "Switch to plan mode", "builtin"),
             new SlashCommand("/resume", "Resume a previous conversation", "builtin"),
             new SlashCommand("/review", "Review a pull request", "builtin"),
+            new SlashCommand("/status", "Show current session status and configuration", "builtin"),
             // Bundled skills (userInvocable, no ANT-only restriction)
             new SlashCommand("/batch", "Execute large-scale changes in parallel across isolated worktrees", "bundled"),
             new SlashCommand("/claude-api", "Build apps with the Claude API or Anthropic SDK", "bundled"),

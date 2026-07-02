@@ -337,24 +337,7 @@ public class ClaudeSDKToolWindow implements ToolWindowFactory, DumbAware {
 
             @Override
             public void contentRemoveQuery(@NotNull ContentManagerEvent event) {
-                Content content = event.getContent();
-                if (isContentDetaching(content)) {
-                    return;
-                }
-
-                String tabName = content.getDisplayName();
-                int result = com.intellij.openapi.ui.Messages.showYesNoDialog(
-                    project,
-                    ClaudeCodeGuiBundle.message("tab.close.confirm.message", tabName),
-                    ClaudeCodeGuiBundle.message("tab.close.confirm.title"),
-                    ClaudeCodeGuiBundle.message("tab.close.confirm.yes"),
-                    ClaudeCodeGuiBundle.message("tab.close.confirm.no"),
-                    com.intellij.openapi.ui.Messages.getQuestionIcon()
-                );
-
-                if (result != com.intellij.openapi.ui.Messages.YES) {
-                    event.consume();
-                }
+                // 直接关闭，不弹窗确认
             }
         });
 

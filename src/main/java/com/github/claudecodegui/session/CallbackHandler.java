@@ -92,6 +92,16 @@ public class CallbackHandler {
             callback.onSummaryReceived(summary);
         }
     }
+
+    /**
+     * 通知 agent 模式变更（如进入/退出计划模式）。
+     */
+    public void notifyModeChanged(String mode) {
+        if (callback != null) {
+            callback.onModeChanged(mode);
+        }
+    }
+
     // ===== Streaming notification methods =====
 
     /**

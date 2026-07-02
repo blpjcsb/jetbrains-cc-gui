@@ -146,6 +146,9 @@ public class ClaudeMessageHandler implements MessageCallback {
                 // Forward Node.js logs to frontend console
                 callbackHandler.notifyNodeLog(content);
                 break;
+            case "mode":
+                handleModeChanged(content);
+                break;
         }
     }
 
@@ -664,6 +667,15 @@ public class ClaudeMessageHandler implements MessageCallback {
         } catch (Exception e) {
             LOG.warn("Failed to extract slash commands from system message: " + e.getMessage());
         }
+    }
+
+    /**
+     * 处理 agent 模式变更通知（如 EnterPlanMode）。
+     */
+    private void handleModeChanged(String mode) {
+        state.setPermissionMode(mode);
+        callbackHandler.notifyModeChanged(mode);
+        LOG.info("Agent mode changed to: " + mode);
     }
 
     // ===== Streaming message handlers =====

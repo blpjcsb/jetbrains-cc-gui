@@ -102,6 +102,8 @@ export function createPreToolUseHook(permissionModeState, cwd = null, onModeChan
     if (permissionModeState && typeof permissionModeState === 'object') {
       permissionModeState.value = normalized;
     }
+    // 通知 Java 后端模式变更，供前端 UI 同步
+    try { process.stdout.write('[MODE]' + normalized + '\n'); } catch (_) {}
     if (typeof onModeChange === 'function') {
       await onModeChange(normalized);
     }

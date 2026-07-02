@@ -132,6 +132,11 @@ class ClaudeStreamAdapter {
             return;
         }
 
+        if (line.startsWith("[MODE]")) {
+            callback.onMessage("mode", line.substring("[MODE]".length()).trim());
+            return;
+        }
+
         if (line.startsWith("[MESSAGE_START]")) {
             callback.onMessage("message_start", "");
             return;

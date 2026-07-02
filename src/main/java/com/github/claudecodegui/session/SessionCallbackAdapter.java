@@ -207,6 +207,20 @@ public class SessionCallbackAdapter implements ClaudeSession.SessionCallback {
         LOG.debug("Node log: " + (log != null ? log.substring(0, Math.min(100, log.length())) : "null"));
     }
 
+    @Override
+    public void onModeChanged(String mode) {
+        if (isInactive()) {
+            return;
+        }
+        ApplicationManager.getApplication().invokeLater(() -> {
+            if (isInactive()) {
+                return;
+            }
+            jsTarget.callJavaScript("window.onModeChanged", JsUtils.escapeJs(mode));
+            LOG.info("Agent mode changed to: " + mode);
+        });
+    }
+
     // ===== Streaming callback methods =====
 
     @Override

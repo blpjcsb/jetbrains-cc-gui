@@ -51,7 +51,7 @@ export function useSettingsPageState({
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-  const [manualCollapsed, setManualCollapsed] = useState<boolean | null>(null);
+  const [manualCollapsed, setManualCollapsed] = useState<boolean | null>(false);
 
   const [alertDialog, setAlertDialog] = useState<{
     isOpen: boolean;
